@@ -5,18 +5,34 @@ import { useAuth } from '@/context/AuthContext';
 import { useSound } from '@/context/SoundContext';
 import { db } from '@/lib/firebase';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { getLocalStreakDates } from '@/lib/utils';
+
+type StreakProgress = {
+  currentStreak: number;
+  maxStreak: number;
+  lastSolvedDate?: string;
+};
 
 export default function QuestionTable({ topicId, questions }: { topicId: string, questions: any[] }) {
   const { user } = useAuth();
   const { playSound } = useSound();
   const [completed, setCompleted] = useState<Record<number, boolean>>({});
+  const [streak, setStreak] = useState<StreakProgress>({ currentStreak: 0, maxStreak: 0 });
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     if (!user) { setLoading(false); return; }
     const fetchProgress = async () => {
       const docSnap = await getDoc(doc(db, 'userProgress', user.uid));
-      if (docSnap.exists()) setCompleted(docSnap.data().completed || {});
+      if (docSnap.exists()) {
+        const progress = docSnap.data();
+        setCompleted(progress.completed || {});
+        setStreak({
+          currentStreak: progress.currentStreak || 0,
+          maxStreak: progress.maxStreak || 0,
+          lastSolvedDate: progress.lastSolvedDate,
+        });
+      }
       setLoading(false);
     };
     fetchProgress();
@@ -39,9 +55,28 @@ export default function QuestionTable({ topicId, questions }: { topicId: string,
 
     const newState = { ...completed, [questionId]: !isCurrentlyDone };
     setCompleted(newState);
+
+    let updatedStreak: StreakProgress | undefined;
+    if (!isCurrentlyDone) {
+      const { today, yesterday } = getLocalStreakDates();
+      const currentStreak = streak.lastSolvedDate === today
+        ? streak.currentStreak
+        : streak.lastSolvedDate === yesterday
+          ? (streak.currentStreak || 0) + 1
+          : 1;
+      updatedStreak = {
+        currentStreak,
+        maxStreak: Math.max(streak.maxStreak || 0, currentStreak),
+        lastSolvedDate: today,
+      };
+    }
     
     try {
-      await setDoc(doc(db, 'userProgress', user.uid), { completed: newState }, { merge: true });
+      await setDoc(doc(db, 'userProgress', user.uid), {
+        completed: newState,
+        ...(updatedStreak || {}),
+      }, { merge: true });
+      if (updatedStreak) setStreak(updatedStreak);
     } catch (error: any) {
       if (error.code === 'resource-exhausted') alert("🚨 GAME OVER: FIREBASE QUOTA HIT!");
       setCompleted(completed); 

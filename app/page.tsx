@@ -7,7 +7,8 @@ import { useSound } from '@/context/SoundContext';
 import { db } from '@/lib/firebase';
 import { doc, getDoc } from 'firebase/firestore';
 import { questionsData } from '@/lib/data'; 
-import { Sword, Shield } from 'lucide-react';
+import { getActiveStreak } from '@/lib/utils';
+import { Flame, Sword, Shield } from 'lucide-react';
 
 const dsaTopics = Object.keys(questionsData).map(key => ({
   id: key,
@@ -62,13 +63,28 @@ export default function Home() {
   const { user } = useAuth();
   const { playSound } = useSound(); 
   const [completed, setCompleted] = useState<Record<number, boolean>>({});
+  const [streak, setStreak] = useState<{
+    currentStreak: number;
+    maxStreak: number;
+    lastSolvedDate?: string;
+  }>({ currentStreak: 0, maxStreak: 0 });
 
   useEffect(() => {
     if (!user) return;
     const fetchProgress = async () => {
       try {
         const docSnap = await getDoc(doc(db, 'userProgress', user.uid));
-        if (docSnap.exists()) setCompleted(docSnap.data().completed || {});
+        if (docSnap.exists()) {
+          const progress = docSnap.data();
+          setCompleted(progress.completed || {});
+          setStreak({
+            currentStreak: progress.currentStreak || 0,
+            maxStreak: progress.maxStreak || 0,
+            lastSolvedDate: progress.lastSolvedDate,
+          });
+        } else {
+          setStreak({ currentStreak: 0, maxStreak: 0 });
+        }
       } catch (err) {
         console.error(err);
       }
@@ -88,6 +104,7 @@ export default function Home() {
 
   const playerLevel = Math.floor(totalXP / 100) + 1;
   const xpPercentage = maxXP === 0 ? 0 : Math.round((totalXP / maxXP) * 100);
+  const activeStreak = getActiveStreak(streak.currentStreak, streak.lastSolvedDate);
 
   return (
     <div className="space-y-12 pb-20">
@@ -112,9 +129,18 @@ export default function Home() {
         
         {user && (
           <div className="flex flex-col md:flex-row gap-8 items-start md:items-center border-t-4 border-dashed border-zinc-800 pt-6">
-            <div>
-              <div className="text-sm text-yellow-400 mb-2">LVL {playerLevel}</div>
-              <div className="text-[10px] text-zinc-400">TOTAL XP: {totalXP} / {maxXP}</div>
+            <div className="flex flex-wrap items-center gap-4">
+              <div>
+                <div className="text-sm text-yellow-400 mb-2">LVL {playerLevel}</div>
+                <div className="text-[10px] text-zinc-400">TOTAL XP: {totalXP} / {maxXP}</div>
+              </div>
+              <div
+                title={`BEST STREAK: ${streak.maxStreak} DAYS`}
+                className="inline-flex items-center gap-2 border-2 border-orange-500/60 bg-zinc-900 px-3 py-2 text-[10px] text-orange-400"
+              >
+                <Flame className="h-4 w-4 text-orange-500" />
+                <span>{activeStreak} DAY STREAK</span>
+              </div>
             </div>
             
             <div className="flex-1 w-full">
