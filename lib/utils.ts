@@ -20,7 +20,7 @@ export const getLocalStreakDates = (date = new Date()) => {
 export const getActiveStreak = (
   currentStreak: number,
   lastSolvedDate: string | undefined,
-  date = new Date(),
+  date: Date,
 ) => {
   const { today, yesterday } = getLocalStreakDates(date);
   return lastSolvedDate === today || lastSolvedDate === yesterday ? currentStreak : 0;

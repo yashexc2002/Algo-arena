@@ -68,6 +68,7 @@ export default function Home() {
     maxStreak: number;
     lastSolvedDate?: string;
   }>({ currentStreak: 0, maxStreak: 0 });
+  const [activeStreak, setActiveStreak] = useState(0);
 
   useEffect(() => {
     if (!user) return;
@@ -82,8 +83,14 @@ export default function Home() {
             maxStreak: progress.maxStreak || 0,
             lastSolvedDate: progress.lastSolvedDate,
           });
+          setActiveStreak(getActiveStreak(
+            progress.currentStreak || 0,
+            progress.lastSolvedDate,
+            new Date(),
+          ));
         } else {
           setStreak({ currentStreak: 0, maxStreak: 0 });
+          setActiveStreak(0);
         }
       } catch (err) {
         console.error(err);
@@ -104,7 +111,6 @@ export default function Home() {
 
   const playerLevel = Math.floor(totalXP / 100) + 1;
   const xpPercentage = maxXP === 0 ? 0 : Math.round((totalXP / maxXP) * 100);
-  const activeStreak = getActiveStreak(streak.currentStreak, streak.lastSolvedDate);
 
   return (
     <div className="space-y-12 pb-20">
