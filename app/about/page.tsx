@@ -1,17 +1,17 @@
 export default function AboutPage() {
   return (
-    <article className="mx-auto max-w-4xl space-y-10 pb-16">
-      <header className="border-4 border-white bg-black p-6 shadow-[8px_8px_0px_0px_rgba(255,255,255,0.3)] md:p-10">
-        <p className="mb-4 text-[10px] text-green-400">{"///"} PLAYER GUIDE: ORIGIN</p>
-        <h1 className="text-2xl leading-relaxed text-white md:text-4xl">ABOUT ALGO ARENA</h1>
-        <p className="mt-5 text-[10px] leading-loose text-zinc-400">
-          A SIMPLE TRAINING GROUND FOR CONSISTENT DATA STRUCTURES AND ALGORITHMS PRACTICE.
+    <article className="spatial-surface mx-auto max-w-4xl space-y-8 rounded-2xl bg-surface p-6 pb-16 sm:p-8">
+      <header className="border-b border-white/[0.08] pb-7">
+        <p className="mb-3 font-mono text-[10px] tracking-[0.12em] text-zinc-500">About / Algo Arena</p>
+        <h1 className="text-4xl font-semibold tracking-tight text-white md:text-5xl">About Algo Arena</h1>
+        <p className="mt-4 max-w-2xl text-sm leading-7 text-zinc-400">
+          A simple training ground for consistent Data Structures and Algorithms practice.
         </p>
       </header>
 
-      <div className="space-y-8 text-[11px] leading-loose text-zinc-300">
-        <section>
-          <h2 className="mb-3 text-sm text-yellow-400">01 // THE MISSION</h2>
+      <div className="max-w-[68ch] space-y-7 text-sm leading-7 text-zinc-300">
+        <section className="border-b border-white/[0.08] pb-6">
+          <h2 className="mb-2 font-mono text-[10px] tracking-[0.12em] text-zinc-500">01 / The practice card</h2>
           <p>
             Algo Arena turns DSA practice into a clear, repeatable routine. Instead of losing
             track of what you have solved, use topic-based zones to see your progress and choose
@@ -19,8 +19,8 @@ export default function AboutPage() {
           </p>
         </section>
 
-        <section>
-          <h2 className="mb-3 text-sm text-yellow-400">02 // HOW IT WORKS</h2>
+        <section className="border-b border-white/[0.08] pb-6">
+          <h2 className="mb-2 font-mono text-[10px] tracking-[0.12em] text-zinc-500">02 / How it works</h2>
           <p>
             Explore topics, open a question, and mark completed challenges as you learn. Your
             progress is tied to your account so your training record can stay with you between
@@ -29,7 +29,7 @@ export default function AboutPage() {
         </section>
 
         <section>
-          <h2 className="mb-3 text-sm text-yellow-400">03 // BUILT FOR LEARNING</h2>
+          <h2 className="mb-2 font-mono text-[10px] tracking-[0.12em] text-zinc-500">03 / Built for learning</h2>
           <p>
             The tool is designed to support deliberate practice, not replace it. Read the
             problem, reason about a solution, write code, and use the tracker to maintain
@@ -37,10 +37,10 @@ export default function AboutPage() {
           </p>
         </section>
 
-        <section className="border-4 border-green-500 p-6">
-          <p className="mb-3 text-[10px] text-green-400">MISSION STATUS: ACTIVE</p>
-          <p className="text-white">
-            PICK A ZONE. SOLVE ONE PROBLEM. RETURN STRONGER.
+        <section className="border-t border-white/[0.08] pt-5">
+          <p className="mb-2 font-mono text-[10px] tracking-[0.12em] text-zinc-500">Training status: active</p>
+          <p className="font-semibold text-zinc-100">
+            Pick a zone. Solve one problem. Return stronger.
           </p>
         </section>
       </div>

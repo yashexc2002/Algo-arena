@@ -1,11 +1,11 @@
 export default function ContactPage() {
   return (
     <article className="mx-auto max-w-4xl pb-16">
-      <section className="border-4 border-blue-500 bg-black p-6 text-center shadow-[8px_8px_0px_0px_rgba(59,130,246,0.35)] md:p-10">
-        <p className="mb-4 text-[10px] text-blue-400">{"///"} CONTACT CHANNEL</p>
-        <h1 className="mb-8 text-2xl leading-relaxed text-white md:text-4xl">CONTACT US</h1>
-        <p className="mb-4 text-[10px] text-zinc-400">EMAIL US AT</p>
-        <p className="break-all text-lg text-green-400 md:text-2xl">yashoberoi8434@gmail.com</p>
+      <section className="spatial-surface max-w-[68ch] rounded-2xl bg-surface p-6 sm:p-8">
+        <p className="mb-3 font-mono text-[10px] tracking-[0.12em] text-zinc-500">Contact</p>
+        <h1 className="mb-8 text-4xl font-semibold tracking-tight text-white md:text-5xl">Contact us</h1>
+        <p className="mb-3 text-sm text-zinc-400">Email us at</p>
+        <p className="break-all text-lg text-zinc-100 md:text-xl">yashoberoi8434@gmail.com</p>
       </section>
     </article>
   );

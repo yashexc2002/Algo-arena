@@ -108,40 +108,42 @@ export function SoundProvider({ children }: { children: React.ReactNode }) {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       
-      osc.type = 'square'; 
+      osc.type = 'sine';
       osc.connect(gain);
       gain.connect(ctx.destination);
       
       const now = ctx.currentTime;
 
       if (type === 'click') {
-        osc.frequency.setValueAtTime(440, now);
-        osc.frequency.exponentialRampToValueAtTime(880, now + 0.05);
-        gain.gain.setValueAtTime(0.05, now);
-        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.05);
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(740, now + 0.07);
+        gain.gain.setValueAtTime(0.03, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
         osc.start(now);
-        osc.stop(now + 0.05);
+        osc.stop(now + 0.08);
       } else if (type === 'hover') {
-        osc.frequency.setValueAtTime(660, now);
-        osc.frequency.exponentialRampToValueAtTime(990, now + 0.04);
-        gain.gain.setValueAtTime(0.025, now);
-        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.04);
+        osc.frequency.setValueAtTime(680, now);
+        osc.frequency.exponentialRampToValueAtTime(860, now + 0.045);
+        gain.gain.setValueAtTime(0.012, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.055);
         osc.start(now);
-        osc.stop(now + 0.04);
+        osc.stop(now + 0.055);
       } else if (type === 'coin') {
-        osc.frequency.setValueAtTime(987.77, now); 
-        osc.frequency.setValueAtTime(1318.51, now + 0.1); 
-        gain.gain.setValueAtTime(0.05, now);
-        gain.gain.linearRampToValueAtTime(0, now + 0.4);
+        osc.frequency.setValueAtTime(620, now);
+        osc.frequency.exponentialRampToValueAtTime(820, now + 0.12);
+        osc.frequency.exponentialRampToValueAtTime(1040, now + 0.28);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.032, now + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.32);
         osc.start(now);
-        osc.stop(now + 0.4);
+        osc.stop(now + 0.32);
       } else if (type === 'boss') {
-        osc.frequency.setValueAtTime(150, now);
-        osc.frequency.exponentialRampToValueAtTime(50, now + 0.3);
-        gain.gain.setValueAtTime(0.1, now);
-        gain.gain.linearRampToValueAtTime(0, now + 0.3);
+        osc.frequency.setValueAtTime(196, now);
+        osc.frequency.exponentialRampToValueAtTime(110, now + 0.24);
+        gain.gain.setValueAtTime(0.035, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.26);
         osc.start(now);
-        osc.stop(now + 0.3);
+        osc.stop(now + 0.26);
       }
     } catch (err) {
       console.error(err);

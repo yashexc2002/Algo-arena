@@ -1,15 +1,15 @@
 export default function DisclaimerPage() {
   return (
-    <article className="mx-auto max-w-4xl space-y-10 pb-16">
-      <header className="border-4 border-red-500 bg-black p-6 shadow-[8px_8px_0px_0px_rgba(239,68,68,0.35)] md:p-10">
-        <p className="mb-4 text-[10px] text-red-400">{"///"} NOTICE: THIRD-PARTY CONTENT</p>
-        <h1 className="text-2xl leading-relaxed text-white md:text-4xl">DISCLAIMER</h1>
-        <p className="mt-5 text-[10px] leading-loose text-zinc-400">PLEASE READ BEFORE TRAINING</p>
+    <article className="spatial-surface mx-auto max-w-4xl space-y-8 rounded-2xl bg-surface p-6 pb-16 sm:p-8">
+      <header className="border-b border-white/[0.08] pb-7">
+        <p className="mb-3 font-mono text-[10px] tracking-[0.12em] text-zinc-500">Notice / Third-party content</p>
+        <h1 className="text-4xl font-semibold tracking-tight text-white md:text-5xl">Disclaimer</h1>
+        <p className="mt-4 text-sm text-zinc-400">Please read before training</p>
       </header>
 
-      <div className="space-y-8 text-[11px] leading-loose text-zinc-300">
-        <section>
-          <h2 className="mb-3 text-sm text-red-400">01 // THIRD-PARTY QUESTIONS</h2>
+      <div className="max-w-[68ch] space-y-7 text-sm leading-7 text-zinc-300">
+        <section className="border-b border-white/[0.08] pb-6">
+          <h2 className="mb-2 font-mono text-[10px] tracking-[0.12em] text-zinc-500">01 / Third-party questions</h2>
           <p>
             Some questions referenced or displayed by Algo Arena originate from LeetCode. These
             questions, problem statements, examples, names, and related materials are the
@@ -17,8 +17,8 @@ export default function DisclaimerPage() {
           </p>
         </section>
 
-        <section>
-          <h2 className="mb-3 text-sm text-red-400">02 // NO AFFILIATION</h2>
+        <section className="border-b border-white/[0.08] pb-6">
+          <h2 className="mb-2 font-mono text-[10px] tracking-[0.12em] text-zinc-500">02 / No affiliation</h2>
           <p>
             Algo Arena is an independent educational tracking tool. It is not affiliated with,
             sponsored by, or endorsed by LeetCode. LeetCode is a trademark of its respective
@@ -26,8 +26,8 @@ export default function DisclaimerPage() {
           </p>
         </section>
 
-        <section>
-          <h2 className="mb-3 text-sm text-red-400">03 // EDUCATIONAL PURPOSE</h2>
+        <section className="border-b border-white/[0.08] pb-6">
+          <h2 className="mb-2 font-mono text-[10px] tracking-[0.12em] text-zinc-500">03 / Educational purpose</h2>
           <p>
             Algo Arena is intended to help learners organize practice and monitor completion. It
             does not claim ownership of third-party content and should not be treated as an
@@ -36,7 +36,7 @@ export default function DisclaimerPage() {
         </section>
 
         <section>
-          <h2 className="mb-3 text-sm text-red-400">04 // RIGHTS AND REQUESTS</h2>
+          <h2 className="mb-2 font-mono text-[10px] tracking-[0.12em] text-zinc-500">04 / Rights and requests</h2>
           <p>
             All third-party rights remain with their respective owners. If you believe content is
             presented in a way that requires correction, please contact the project team through

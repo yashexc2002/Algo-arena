@@ -1,15 +1,15 @@
 export default function PrivacyPage() {
   return (
-    <article className="mx-auto max-w-4xl space-y-10 pb-16">
-      <header className="border-4 border-green-500 bg-black p-6 shadow-[8px_8px_0px_0px_rgba(34,197,94,0.35)] md:p-10">
-        <p className="mb-4 text-[10px] text-green-400">{"///"} SYSTEM DOCUMENT: PRIVACY</p>
-        <h1 className="text-2xl leading-relaxed text-white md:text-4xl">PRIVACY POLICY</h1>
-        <p className="mt-5 text-[10px] leading-loose text-zinc-400">LAST UPDATED: NOVEMBER 2026</p>
+    <article className="spatial-surface mx-auto max-w-4xl space-y-8 rounded-2xl bg-surface p-6 pb-16 sm:p-8">
+      <header className="border-b border-white/[0.08] pb-7">
+        <p className="mb-3 font-mono text-[10px] tracking-[0.12em] text-zinc-500">Privacy / Data use</p>
+        <h1 className="text-4xl font-semibold tracking-tight text-white md:text-5xl">Privacy policy</h1>
+        <p className="mt-4 font-mono text-xs text-zinc-500">Last updated: November 2026</p>
       </header>
 
-      <div className="space-y-8 text-[11px] leading-loose text-zinc-300">
-        <section>
-          <h2 className="mb-3 text-sm text-yellow-400">01 // INFORMATION WE COLLECT</h2>
+      <div className="max-w-[68ch] space-y-7 text-sm leading-7 text-zinc-300">
+        <section className="border-b border-white/[0.08] pb-6">
+          <h2 className="mb-2 font-mono text-[10px] tracking-[0.12em] text-zinc-500">01 / Information we collect</h2>
           <p>
             Algo Arena collects the information needed to provide a personal DSA tracking
             experience. This may include your name, email address, profile image, and account
@@ -18,8 +18,8 @@ export default function PrivacyPage() {
           </p>
         </section>
 
-        <section>
-          <h2 className="mb-3 text-sm text-yellow-400">02 // HOW WE USE INFORMATION</h2>
+        <section className="border-b border-white/[0.08] pb-6">
+          <h2 className="mb-2 font-mono text-[10px] tracking-[0.12em] text-zinc-500">02 / How we use information</h2>
           <p>
             Your information is used to authenticate your account, save your learning progress,
             display your profile, and improve the reliability of the tracker. We do not sell your
@@ -27,8 +27,8 @@ export default function PrivacyPage() {
           </p>
         </section>
 
-        <section>
-          <h2 className="mb-3 text-sm text-yellow-400">03 // DATA STORAGE AND SECURITY</h2>
+        <section className="border-b border-white/[0.08] pb-6">
+          <h2 className="mb-2 font-mono text-[10px] tracking-[0.12em] text-zinc-500">03 / Data storage and security</h2>
           <p>
             Account and progress data are stored using third-party infrastructure configured for
             the application. We take reasonable steps to protect this data, but no online service
@@ -36,8 +36,8 @@ export default function PrivacyPage() {
           </p>
         </section>
 
-        <section>
-          <h2 className="mb-3 text-sm text-yellow-400">04 // YOUR CHOICES</h2>
+        <section className="border-b border-white/[0.08] pb-6">
+          <h2 className="mb-2 font-mono text-[10px] tracking-[0.12em] text-zinc-500">04 / Your choices</h2>
           <p>
             You may stop using Algo Arena at any time. To ask about accessing, correcting, or
             deleting account information, contact the project team using the details on the
@@ -46,7 +46,7 @@ export default function PrivacyPage() {
         </section>
 
         <section>
-          <h2 className="mb-3 text-sm text-yellow-400">05 // POLICY UPDATES</h2>
+          <h2 className="mb-2 font-mono text-[10px] tracking-[0.12em] text-zinc-500">05 / Policy updates</h2>
           <p>
             This policy may be updated as Algo Arena evolves. Material changes will be reflected
             on this page with an updated revision date.
